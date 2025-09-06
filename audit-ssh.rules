@@ -1,0 +1,27 @@
+# Audit rules for SSH command tracking
+# Place this in /etc/audit/rules.d/ with a .rules extension
+
+# Monitor SSH daemon
+-w /usr/sbin/sshd -p x -k ssh_daemon
+
+# Monitor bash execution (catches commands run via SSH)
+-w /bin/bash -p x -k bash_execution
+-w /bin/sh -p x -k shell_execution
+
+# Monitor common shells
+-w /usr/bin/zsh -p x -k shell_execution
+-w /usr/bin/fish -p x -k shell_execution
+
+# Monitor process execution for commands
+-a always,exit -F arch=b64 -S execve -k command_execution
+-a always,exit -F arch=b32 -S execve -k command_execution
+
+# Monitor SSH config changes
+-w /etc/ssh/sshd_config -p wa -k ssh_config_change
+
+# Monitor user authentication
+-w /var/log/auth.log -p wa -k auth_log_change
+
+# Monitor SSH key access
+-w /etc/ssh/ -p wa -k ssh_keys
+-w /home/ -p wa -k user_ssh_keys -F dir=/home/ -F path=.ssh

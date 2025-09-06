@@ -1,0 +1,24 @@
+[package]
+name = "ssh-monitor"
+version = "1.0.0"
+edition = "2021"
+authors = ["Todd Deshane <tdeshane@github.com>"]
+description = "SSH activity monitoring and command tracking system"
+license = "MIT"
+repository = "https://github.com/toddllm/ssh-monitor"
+keywords = ["ssh", "monitoring", "audit", "security", "tracking"]
+categories = ["command-line-utilities", "development-tools::debugging"]
+
+[dependencies]
+rusqlite = "0.29"
+chrono = { version = "0.4", features = ["serde"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[[bin]]
+name = "ssh-tracker"
+path = "ssh-tracker.rs"
+
+[[bin]]
+name = "ssh-query"
+path = "ssh-query.rs"
